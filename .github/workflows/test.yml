@@ -1,0 +1,18 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-basic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: ./scripts/build.sh
+        timeout-minutes: 1
+      - name: Test basic scenario
+        run: ./scripts/test.sh
+        timeout-minutes: 1
